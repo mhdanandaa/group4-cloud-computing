@@ -1,0 +1,57 @@
+export const db = {
+  users: [{ username: "admin", password: "admin123", name: "Administrator" }],
+  customers: [
+    {
+      id: "C001",
+      name: "Andi",
+      phone: "081234567890",
+      address: "Jl. Merdeka No. 1, Bandung",
+    },
+    {
+      id: "C002",
+      name: "Budi",
+      phone: "081234567891",
+      address: "Jl. Asia Afrika No. 5, Bandung",
+    },
+  ],
+  vehicles: [
+    {
+      id: "V001",
+      customerId: "C001",
+      brand: "Honda",
+      model: "Beat",
+      plate: "D 1234 AB",
+      year: 2020,
+    },
+    {
+      id: "V002",
+      customerId: "C002",
+      brand: "Yamaha",
+      model: "NMAX",
+      plate: "D 5678 CD",
+      year: 2021,
+    },
+  ],
+  spareparts: [
+    { id: "S001", name: "Oli Mesin", stock: 10, price: 50000, minStock: 3 },
+    { id: "S002", name: "Kampas Rem", stock: 2, price: 75000, minStock: 3 },
+  ],
+  services: [
+    {
+      id: "SV001",
+      date: "2026-11-18",
+      customerId: "C001",
+      vehicleId: "V001",
+      complaint: "Ganti oli",
+      items: [{ sparepartId: "S001", qty: 1, price: 50000 }],
+      laborCost: 15000,
+      total: 65000,
+    },
+  ],
+};
+
+export const nextId = (prefix, list) =>
+  prefix +
+  String(
+    Math.max(0, ...list.map((x) => Number(x.id.slice(prefix.length)))) + 1,
+  ).padStart(3, "0");
