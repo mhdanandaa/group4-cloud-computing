@@ -7,7 +7,7 @@ import Vehicles from "./pages/Vehicles";
 import Spareparts from "./pages/Spareparts";
 import Transactions from "./pages/Transactions";
 import ServiceHistory from "./pages/ServiceHistory";
-import Architecture from "./pages/Architecture";
+import Members from "./pages/Members";
 const P = {
   dashboard: Dashboard,
   customers: Customers,
@@ -15,7 +15,7 @@ const P = {
   spareparts: Spareparts,
   transactions: Transactions,
   history: ServiceHistory,
-  architecture: Architecture,
+  members: Members
 };
 export default function App() {
   const { user, page } = useApp();
