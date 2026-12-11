@@ -6,7 +6,7 @@ const members = [
     photo: "/members/darel.png",
   },
   {
-    name: "Yasser Abdullah Ramadhan",
+    name: "Yasser Abdulah Ramadhan",
     nim: "103012580039",
     photo: "/members/yasser.png",
   },
