@@ -1,5 +1,13 @@
+import { config } from "../config.js";
+
 export const db = {
-  users: [{ username: "admin", password: "admin123", name: "Administrator" }],
+  users: [
+    {
+      username: config.admin.username,
+      password: config.admin.password,
+      name: config.admin.name,
+    },
+  ],
   customers: [
     {
       id: "C001",

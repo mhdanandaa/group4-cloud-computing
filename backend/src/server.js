@@ -1,4 +1,4 @@
 import app from './app.js';
+import { config } from './config.js';
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`API Bengkel jalan di port ${PORT}`));
+app.listen(config.port, () => console.log(`API Bengkel jalan di port ${config.port}`));

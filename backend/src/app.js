@@ -4,11 +4,11 @@ import auth from './routes/auth.js';
 import services from './routes/services.js';
 import { customers, vehicles, spareparts } from './routes/resources.js';
 import { requireAuth } from './middleware/auth.js';
+import { config } from './config.js';
 
 const app = express();
 
-const origins = (process.env.CORS_ORIGIN || '*').split(',').map((s) => s.trim());
-app.use(cors({ origin: origins.includes('*') ? true : origins }));
+app.use(cors({ origin: config.corsOrigins.includes('*') ? true : config.corsOrigins }));
 app.use(express.json());
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));

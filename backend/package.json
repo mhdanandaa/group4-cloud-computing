@@ -5,10 +5,13 @@
   "type": "module",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "dev": "node --env-file=.env.development --watch src/server.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^4.21.0"
+  },
+  "engines": {
+    "node": ">=20.6.0"
   }
 }
