@@ -1,6 +1,6 @@
 import { Users, Car, Package, Wrench } from "lucide-react";
 import { StatCard, Badge } from "../components/ui";
-import { useApp } from "../context/AppContext";
+import { useApp } from "../context/useApp";
 import { rp, stockStatus } from "../utils/helpers";
 export default function Dashboard() {
   const { customers, vehicles, spareparts, services } = useApp();

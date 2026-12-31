@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Wrench } from "lucide-react";
-import { useApp } from "../context/AppContext";
+import { useApp } from "../context/useApp";
 import { inp, btn, Field } from "../components/ui";
 export default function Login() {
   const { login, authError } = useApp(),
@@ -32,7 +32,7 @@ export default function Login() {
           Sistem Manajemen Bengkel
         </h1>
         <p className="mb-6 text-sm text-slate-500">
-          Silakan login (admin / admin123)
+          Silakan login untuk melanjutkan
         </p>
         <Field label="Username">
           <input

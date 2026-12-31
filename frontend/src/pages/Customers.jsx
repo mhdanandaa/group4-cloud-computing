@@ -1,5 +1,5 @@
 import CrudPage from '../components/CrudPage'
-import {useApp} from '../context/AppContext'
+import {useApp} from '../context/useApp'
 export default function Customers(){
   const {customers,vehicles,cC}=useApp()
   return <CrudPage label="Pelanggan" rows={customers} onSave={cC.save}

@@ -1,6 +1,6 @@
 import CrudPage from "../components/CrudPage";
 import { Badge } from "../components/ui";
-import { useApp } from "../context/AppContext";
+import { useApp } from "../context/useApp";
 import { rp, stockStatus } from "../utils/helpers";
 export default function Spareparts() {
   const { spareparts, cS } = useApp();

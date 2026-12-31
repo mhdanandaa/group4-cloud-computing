@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { db, nextId } from '../data/db.js';
+import { db, nextId, persist } from '../data/db.js';
 
 const router = Router();
 
@@ -47,6 +47,7 @@ router.post('/', (req, res) => {
     items: finalItems, laborCost: labor, total,
   };
   db.services.push(service);
+  persist();
   res.status(201).json(service);
 });
 

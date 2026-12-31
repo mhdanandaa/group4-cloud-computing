@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
-import { useApp } from "../context/AppContext";
+import { useApp } from "../context/useApp";
 import { inp, btn, Field } from "../components/ui";
 import { rp, calcParts, calcTotal } from "../utils/helpers";
 const init = () => ({

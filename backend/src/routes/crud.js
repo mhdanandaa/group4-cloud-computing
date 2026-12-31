@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { db, nextId } from '../data/db.js';
+import { db, nextId, persist } from '../data/db.js';
 
 export function crudRouter({ name, prefix, label, fields, canDelete = () => null, validate = () => null }) {
   const router = Router();
@@ -33,6 +33,7 @@ export function crudRouter({ name, prefix, label, fields, canDelete = () => null
     if (error) return res.status(400).json({ message: error });
     const item = { id: nextId(prefix, db[name]), ...data };
     db[name].push(item);
+    persist();
     res.status(201).json(item);
   });
 
@@ -42,6 +43,7 @@ export function crudRouter({ name, prefix, label, fields, canDelete = () => null
     const { data, error } = clean(req.body);
     if (error) return res.status(400).json({ message: error });
     db[name][i] = { id: db[name][i].id, ...data };
+    persist();
     res.json(db[name][i]);
   });
 
@@ -51,6 +53,7 @@ export function crudRouter({ name, prefix, label, fields, canDelete = () => null
     const msg = canDelete(item);
     if (msg) return res.status(409).json({ message: msg });
     db[name] = db[name].filter((x) => x.id !== req.params.id);
+    persist();
     res.status(204).end();
   });
 

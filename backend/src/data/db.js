@@ -1,4 +1,9 @@
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import { config } from "../config.js";
+
+// Koleksi yang disimpan ke DATA_FILE. Akun admin tetap dari environment.
+const persisted = ["customers", "vehicles", "spareparts", "services"];
 
 export const db = {
   users: [
@@ -57,6 +62,21 @@ export const db = {
     },
   ],
 };
+
+// File belum ada: pakai data awal di atas. File rusak: gagal start agar tidak tertimpa.
+if (config.dataFile && existsSync(config.dataFile)) {
+  const saved = JSON.parse(readFileSync(config.dataFile, "utf8"));
+  for (const key of persisted) db[key] = saved[key];
+}
+
+// Tulis atomik: file sementara dulu, lalu rename menimpa file lama.
+export function persist() {
+  if (!config.dataFile) return;
+  const data = Object.fromEntries(persisted.map((key) => [key, db[key]]));
+  mkdirSync(dirname(config.dataFile), { recursive: true });
+  writeFileSync(config.dataFile + ".tmp", JSON.stringify(data, null, 2));
+  renameSync(config.dataFile + ".tmp", config.dataFile);
+}
 
 export const nextId = (prefix, list) =>
   prefix +

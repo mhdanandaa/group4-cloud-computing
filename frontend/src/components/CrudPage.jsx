@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Plus, Search, Pencil, Trash2, Eye } from "lucide-react";
 import { Modal, Field, Table, inp, btn } from "./ui";
-import { useApp } from "../context/AppContext";
+import { useApp } from "../context/useApp";
 export default function CrudPage({
   label,
   rows,

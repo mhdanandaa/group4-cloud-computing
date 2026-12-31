@@ -1,7 +1,7 @@
 import {useState} from 'react'
 import {LayoutDashboard,Users,Car,Package,Wrench,History,Contact,LogOut,Menu} from 'lucide-react'
-import {useApp} from '../context/AppContext'
-export const NAV=[['dashboard','Dashboard',LayoutDashboard],['customers','Pelanggan',Users],['vehicles','Kendaraan',Car],['spareparts','Sparepart',Package],['transactions','Transaksi Servis',Wrench],['history','Riwayat Servis',History],['members','Profil Anggota',Contact]]
+import {useApp} from '../context/useApp'
+const NAV=[['dashboard','Dashboard',LayoutDashboard],['customers','Pelanggan',Users],['vehicles','Kendaraan',Car],['spareparts','Sparepart',Package],['transactions','Transaksi Servis',Wrench],['history','Riwayat Servis',History],['members','Profil Anggota',Contact]]
 export default function Layout({children}){
   const {page,setPage,user,logout,toast}=useApp(),[open,setOpen]=useState(false)
   const title=NAV.find(n=>n[0]===page)[1]

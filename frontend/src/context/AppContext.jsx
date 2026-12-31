@@ -1,7 +1,6 @@
-import {createContext,useContext,useRef,useState} from 'react'
+import {useRef,useState} from 'react'
 import {api} from '../api/client'
-const Ctx=createContext()
-export const useApp=()=>useContext(Ctx)
+import {Ctx} from './useApp'
 export function AppProvider({children}){
   const [user,setUser]=useState(null)
   const [authError,setAuthError]=useState('')
