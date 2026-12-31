@@ -1,4 +1,4 @@
-import { useApp } from "./context/AppContext";
+import { useApp } from "./context/useApp";
 import Layout from "./components/Layout";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";

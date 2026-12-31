@@ -1,5 +1,5 @@
 import CrudPage from "../components/CrudPage";
-import { useApp } from "../context/AppContext";
+import { useApp } from "../context/useApp";
 import { rp } from "../utils/helpers";
 export default function Vehicles() {
   const { customers, vehicles, services, cV } = useApp();
@@ -9,12 +9,8 @@ export default function Vehicles() {
     <CrudPage
       label="Kendaraan"
       rows={rows}
-      onSave={({ owner, ...v }, e) => cV.save(v, e)}
-      onDelete={(r) =>
-        services.some((s) => s.vehicleId === r.id)
-          ? "Kendaraan memiliki riwayat servis"
-          : (cV.remove(r.id), null)
-      }
+      onSave={cV.save}
+      onDelete={(r) => cV.remove(r.id)}
       fields={[
         {
           key: "customerId",

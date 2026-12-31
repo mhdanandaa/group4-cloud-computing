@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
-import { useApp } from "../context/AppContext";
+import { useApp } from "../context/useApp";
 import { inp, btn, Field } from "../components/ui";
 import { rp, calcParts, calcTotal } from "../utils/helpers";
 const init = () => ({
@@ -16,6 +16,7 @@ export default function Transactions() {
       useApp(),
     [f, setF] = useState(init()),
     [err, setErr] = useState("");
+  const busy = useRef(false); // cegah transaksi ganda saat menunggu server
   const set = (k, v) => setF((o) => ({ ...o, [k]: v }));
   const setItem = (i, k, v) =>
     set(
@@ -30,7 +31,7 @@ export default function Transactions() {
       price: spareparts.find((p) => p.id === i.sparepartId).price,
     }));
   const total = calcTotal(items, f.laborCost);
-  const save = (e) => {
+  const save = async (e) => {
     e.preventDefault();
     if (!f.customerId || !f.vehicleId || !f.complaint.trim())
       return setErr("Pelanggan, kendaraan, dan keluhan wajib diisi");
@@ -46,15 +47,18 @@ export default function Transactions() {
       if (used[id] > p.stock)
         return setErr(`Jumlah ${p.name} melebihi stok (${p.stock})`);
     }
-    addService({
+    if (busy.current) return;
+    busy.current = true;
+    const message = await addService({
       date: f.date,
       customerId: f.customerId,
       vehicleId: f.vehicleId,
       complaint: f.complaint,
-      items,
+      items: items.map(({ sparepartId, qty }) => ({ sparepartId, qty })),
       laborCost: Number(f.laborCost),
-      total,
     });
+    busy.current = false;
+    if (message) return notify(message, "err");
     notify("Transaksi berhasil disimpan, stok diperbarui");
     setPage("history");
   };

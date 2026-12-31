@@ -9,6 +9,7 @@ function required(name) {
 
 export const config = {
   port: Number(process.env.PORT) || 3000,
+  dataFile: process.env.DATA_FILE || '',
   corsOrigins: required('CORS_ORIGIN').split(',').map((s) => s.trim()),
   admin: {
     username: required('ADMIN_USERNAME'),

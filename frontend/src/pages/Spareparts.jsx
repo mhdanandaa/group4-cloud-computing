@@ -1,19 +1,15 @@
 import CrudPage from "../components/CrudPage";
 import { Badge } from "../components/ui";
-import { useApp } from "../context/AppContext";
+import { useApp } from "../context/useApp";
 import { rp, stockStatus } from "../utils/helpers";
 export default function Spareparts() {
-  const { spareparts, services, cS } = useApp();
+  const { spareparts, cS } = useApp();
   return (
     <CrudPage
       label="Sparepart"
       rows={spareparts}
       onSave={cS.save}
-      onDelete={(r) =>
-        services.some((s) => s.items.some((i) => i.sparepartId === r.id))
-          ? "Sparepart sudah dipakai di transaksi"
-          : (cS.remove(r.id), null)
-      }
+      onDelete={(r) => cS.remove(r.id)}
       fields={[
         { key: "name", label: "Nama" },
         { key: "stock", label: "Stok", type: "number" },
