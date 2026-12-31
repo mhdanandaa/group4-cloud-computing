@@ -1,16 +1,21 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Wrench } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { inp, btn, Field } from "../components/ui";
 export default function Login() {
-  const { login } = useApp(),
+  const { login, authError } = useApp(),
     [u, setU] = useState(""),
     [p, setP] = useState(""),
-    [err, setErr] = useState("");
-  const go = (e) => {
+    [err, setErr] = useState(authError);
+  const busy = useRef(false);
+  const go = async (e) => {
     e.preventDefault();
     if (!u || !p) return setErr("Username dan password wajib diisi");
-    if (!login(u, p)) setErr("Username atau password salah");
+    if (busy.current) return;
+    busy.current = true;
+    const message = await login(u, p);
+    busy.current = false;
+    if (message) setErr(message);
   };
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-800 p-4">

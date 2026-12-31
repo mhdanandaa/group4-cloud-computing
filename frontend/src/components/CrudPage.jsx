@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Plus, Search, Pencil, Trash2, Eye } from "lucide-react";
 import { Modal, Field, Table, inp, btn } from "./ui";
 import { useApp } from "../context/AppContext";
@@ -17,6 +17,7 @@ export default function CrudPage({
     [edit, setEdit] = useState(false),
     [view, setView] = useState(null),
     [err, setErr] = useState("");
+  const busy = useRef(false); // cegah kirim ganda saat menunggu server
   const shown = rows.filter((r) =>
     JSON.stringify(r).toLowerCase().includes(q.toLowerCase()),
   );
@@ -25,7 +26,7 @@ export default function CrudPage({
     setEdit(e);
     setErr("");
   };
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     for (const f of fields) {
       const v = form[f.key];
@@ -37,13 +38,17 @@ export default function CrudPage({
     fields.forEach((f) => {
       if (f.type === "number") it[f.key] = Number(it[f.key]);
     });
-    onSave(it, edit);
+    if (busy.current) return;
+    busy.current = true;
+    const message = await onSave(it, edit);
+    busy.current = false;
+    if (message) return notify(message, "err");
     notify(`${label} berhasil ${edit ? "diperbarui" : "ditambahkan"}`);
     setForm(null);
   };
-  const del = (r) => {
+  const del = async (r) => {
     if (!window.confirm(`Hapus ${label} ${r.id}?`)) return;
-    const m = onDelete(r);
+    const m = await onDelete(r);
     m ? notify(m, "err") : notify(`${label} berhasil dihapus`);
   };
   return (

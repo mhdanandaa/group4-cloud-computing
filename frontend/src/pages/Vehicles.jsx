@@ -10,11 +10,7 @@ export default function Vehicles() {
       label="Kendaraan"
       rows={rows}
       onSave={({ owner, ...v }, e) => cV.save(v, e)}
-      onDelete={(r) =>
-        services.some((s) => s.vehicleId === r.id)
-          ? "Kendaraan memiliki riwayat servis"
-          : (cV.remove(r.id), null)
-      }
+      onDelete={(r) => cV.remove(r.id)}
       fields={[
         {
           key: "customerId",
